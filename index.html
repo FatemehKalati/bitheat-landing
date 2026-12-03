@@ -227,6 +227,7 @@ input[type=range]{width:100%;accent-color:var(--burgundy);height:28px}
       <li><a href="#how">How it works</a></li>
       <li><a href="#calculator">Simulator</a></li>
       <li><a href="#worries">Your questions</a></li>
+      <li><a href="#citizens">For citizens</a></li>
     </ul>
     <a class="btn" href="#heatmap">Get your free site heat map</a>
   </div>
@@ -399,6 +400,90 @@ input[type=range]{width:100%;accent-color:var(--burgundy);height:28px}
   </div>
 </section>
 
+<style>
+.cz{background:var(--paper);padding:56px 0 64px}
+.cz h2{font-size:clamp(28px,3.2vw,40px);color:var(--green);margin:12px 0 10px;max-width:900px}
+.cz h2 em{font-style:normal;color:var(--burgundy)}
+.cz p.lead{font-size:20px;color:#45524b;max-width:820px;margin:0 0 28px}
+.czgrid{display:grid;grid-template-columns:1.25fr 1fr;gap:24px;align-items:stretch}
+.town{background:#1d2f27;border-radius:22px;padding:18px;position:relative;display:flex;flex-direction:column;justify-content:center}
+.town svg{width:100%;height:auto;display:block}
+.flow{stroke-dasharray:10 12;animation:fl 1s linear infinite}
+@keyframes fl{to{stroke-dashoffset:-22}}
+.bld .glow{opacity:0;transition:opacity .4s}
+.bld.on .glow{opacity:1}
+.bld .roof{transition:fill .4s}
+.bld.on .roof{fill:#F2B14C}
+.pipe{opacity:.15;transition:opacity .4s}
+.pipe.on{opacity:1}
+.card{background:#fff;border:1px solid #dcd5c4;border-radius:22px;padding:26px 28px}
+.card h3{font-size:20px;color:var(--green);margin:0 0 6px}
+.card small{color:#66706a;font-size:16px}
+.votes{display:grid;gap:12px;margin:18px 0 20px}
+.vote{display:flex;align-items:center;gap:14px;padding:14px 16px;border:2px solid #dcd5c4;border-radius:16px;background:#fbfaf6;font:700 18px var(--display);color:var(--green);cursor:pointer;text-align:left;transition:all .25s}
+.vote i{width:22px;height:22px;border-radius:50%;border:2px solid #9aa69f;flex:none;transition:all .25s}
+.vote.on{border-color:var(--burgundy);background:#f8ecef;color:var(--burgundy)}
+.vote.on i{border-color:var(--burgundy);background:radial-gradient(circle,var(--burgundy) 45%,transparent 50%)}
+.vote span{font:400 15px var(--body);color:#66706a;margin-left:auto}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.fields label{font:700 15px var(--display);color:var(--green);display:grid;gap:6px}
+.fields input{font:400 17px var(--body);padding:11px 13px;border:1.5px solid #dcd5c4;border-radius:10px;background:#fff}
+.promise{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.promise b{font:800 14px var(--display);background:var(--sage);color:var(--green);padding:8px 14px;border-radius:999px}
+.ty{display:none;margin-top:14px;padding:14px 16px;border-radius:14px;background:var(--green);color:#fff;font:700 17px var(--display)}
+.ty.show{display:block;animation:pop .4s ease}
+@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
+</style>
+<section class="cz" id="citizens">
+ <div class="wrap">
+  <span class="eyebrow">For citizens · Community Heat Promise</span>
+  <h2>Your data centre throws its heat away. <em>Do you want to be part of the change?</em></h2>
+  <p class="lead">Vote for the building in your town that should get the heat. The winner gets 10% of the heat at half price, for the whole contract.</p>
+  <div class="czgrid">
+   <div class="town">
+    <svg viewBox="0 0 440 470" aria-label="Town scene: warm water flows from the data centre to the building you vote for">
+ <rect x="0" y="420" width="440" height="50" fill="#24392f"/>
+ <rect x="20" y="160" width="140" height="260" fill="#2E5B46"/><g fill="#1d2f27"><rect x="34" y="176" width="20" height="24"/><rect x="64" y="176" width="20" height="24"/><rect x="94" y="176" width="20" height="24"/><rect x="124" y="176" width="20" height="24"/><rect x="34" y="210" width="20" height="24"/><rect x="64" y="210" width="20" height="24"/><rect x="94" y="210" width="20" height="24"/><rect x="124" y="210" width="20" height="24"/><rect x="34" y="244" width="20" height="24"/><rect x="64" y="244" width="20" height="24"/><rect x="94" y="244" width="20" height="24"/><rect x="124" y="244" width="20" height="24"/><rect x="34" y="278" width="20" height="24"/><rect x="64" y="278" width="20" height="24"/><rect x="94" y="278" width="20" height="24"/><rect x="124" y="278" width="20" height="24"/><rect x="34" y="312" width="20" height="24"/><rect x="64" y="312" width="20" height="24"/><rect x="94" y="312" width="20" height="24"/><rect x="124" y="312" width="20" height="24"/></g>
+ <path d="M50 145c-8-12 8-18 0-30M90 145c-8-12 8-18 0-30M130 145c-8-12 8-18 0-30" stroke="#76213D" stroke-width="5" fill="none" opacity=".85"/>
+ <text x="90" y="450" text-anchor="middle" fill="#dce7df" font-family="Source Sans 3" font-size="19" font-weight="700">Data centre</text>
+ <g id="pp-pool" class="pipe"><path class="flow" d="M160 330 H205 V85 H262" stroke="#d9586f" stroke-width="7" fill="none"/></g>
+ <g id="pp-school" class="pipe"><path class="flow" d="M160 330 H205 V215 H262" stroke="#d9586f" stroke-width="7" fill="none"/></g>
+ <g id="pp-green" class="pipe"><path class="flow" d="M160 330 H205 V345 H262" stroke="#d9586f" stroke-width="7" fill="none"/></g>
+ <g id="b-pool" class="bld"><rect class="glow" x="250" y="22" width="178" height="118" rx="14" fill="#F2B14C" fill-opacity=".22" stroke="#F2B14C" stroke-width="2"/>
+  <rect x="266" y="44" width="146" height="62" rx="6" fill="#F5F1E6"/><path d="M278 68c12-8 22 8 34 0s22 8 34 0 22 8 34 0 12 6 18 2" stroke="#2E5B46" stroke-width="4" fill="none"/><path d="M278 84c12-8 22 8 34 0s22 8 34 0 22 8 34 0 12 6 18 2" stroke="#2E5B46" stroke-width="4" fill="none"/>
+  <text x="339" y="128" text-anchor="middle" fill="#F5F1E6" font-family="Montserrat" font-size="18" font-weight="800">Pool</text></g>
+ <g id="b-school" class="bld"><rect class="glow" x="250" y="152" width="178" height="122" rx="14" fill="#F2B14C" fill-opacity=".22" stroke="#F2B14C" stroke-width="2"/>
+  <path class="roof" d="M272 196 L339 162 L406 196 Z" fill="#76213D"/><rect x="280" y="196" width="118" height="46" fill="#F5F1E6"/><rect x="327" y="214" width="24" height="28" fill="#2E5B46"/><rect x="290" y="206" width="22" height="16" fill="#F2B14C"/><rect x="366" y="206" width="22" height="16" fill="#F2B14C"/>
+  <text x="339" y="264" text-anchor="middle" fill="#F5F1E6" font-family="Montserrat" font-size="18" font-weight="800">School</text></g>
+ <g id="b-green" class="bld"><rect class="glow" x="250" y="286" width="178" height="124" rx="14" fill="#F2B14C" fill-opacity=".22" stroke="#F2B14C" stroke-width="2"/>
+  <path d="M276 374 V334 C276 296 402 296 402 334 V374 Z" fill="#E3EADB" stroke="#2E5B46" stroke-width="3"/><path d="M308 374V308M339 374V300M370 374V308" stroke="#2E5B46" stroke-width="3"/>
+  <text x="339" y="400" text-anchor="middle" fill="#F5F1E6" font-family="Montserrat" font-size="18" font-weight="800">Greenhouse</text></g>
+</svg>
+   </div>
+   <div class="card">
+    <h3>1 · Choose the building</h3><small>Your town decides where the warm water goes.</small>
+    <div class="votes">
+     <button class="vote" data-b="pool"><i></i>Public swimming pool<span>warm water all year</span></button>
+     <button class="vote" data-b="school"><i></i>School<span>heated classrooms</span></button>
+     <button class="vote" data-b="green"><i></i>Community greenhouse<span>local food in winter</span></button>
+    </div>
+    <h3 style="margin-bottom:10px">2 · Sign up</h3>
+    <div class="fields"><label>Town<input placeholder="e.g. Elk Grove Village, IL"></label><label>Email<input type="email" placeholder="you@example.com"></label></div>
+    <button class="btn" id="sv" type="button">Sign up and vote</button>
+    <p class="ty" id="ty"></p>
+    <div class="promise"><b>10% of the heat</b><b>at half price</b><b>for the whole contract</b></div>
+   </div>
+  </div>
+ </div>
+</section>
+<script>
+(function(){var names={pool:'the public swimming pool',school:'the school',green:'the community greenhouse'},cur=null;
+document.querySelectorAll('.vote').forEach(function(b){b.addEventListener('click',function(){cur=b.dataset.b;
+document.querySelectorAll('.vote').forEach(function(x){x.classList.toggle('on',x===b)});
+['pool','school','green'].forEach(function(k){document.getElementById('b-'+k).classList.toggle('on',k===cur);document.getElementById('pp-'+k).classList.toggle('on',k===cur)});});});
+document.getElementById('sv').addEventListener('click',function(){var t=document.getElementById('ty');t.textContent='Thank you! Your vote for '+(names[cur]||'your building')+' is counted. We will tell you when your town decides.';t.classList.remove('show');void t.offsetWidth;t.classList.add('show');});
+})();
+</script>
 <section class="band green form-band" id="heatmap">
   <div class="wrap">
     <div>
